@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Rushiru Karunarathna — Software Engineer from Sri Lanka focusing on React Native, NestJS, Backend Systems, and AI-powered Applications."
+    />
+    <title>Rushiru Karunarathna — Software Engineer</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b0d12;
+        --surface: #121620;
+        --surface-2: #181d2a;
+        --border: #242b3d;
+        --text: #eef1f7;
+        --muted: #98a2b8;
+        --accent: #e51d2a;
+        --accent-soft: rgba(229, 29, 42, 0.14);
+        --cyan: #38bdf8;
+        --green: #4ade80;
+        --amber: #fbbf24;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+        background:
+          radial-gradient(800px 420px at 85% -10%, rgba(229, 29, 42, 0.14), transparent 60%),
+          radial-gradient(640px 380px at 10% 10%, rgba(56, 189, 248, 0.08), transparent 60%),
+          var(--bg);
+        color: var(--text);
+        line-height: 1.65;
+      }
+      a {
+        color: var(--text);
+        text-decoration: none;
+      }
+      .wrap {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 28px 20px 64px;
+      }
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 44px;
+      }
+      .brand {
+        font-weight: 800;
+        font-size: 16px;
+        letter-spacing: -0.2px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .brand-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 12px var(--accent);
+      }
+      .nav-links {
+        display: flex;
+        gap: 18px;
+        flex-wrap: wrap;
+        font-size: 13.5px;
+        color: var(--muted);
+      }
+      .nav-links a {
+        color: var(--muted);
+        transition: color 0.15s ease;
+      }
+      .nav-links a:hover {
+        color: var(--text);
+      }
+      .hero {
+        margin-bottom: 52px;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 12px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        border: 1px solid rgba(229, 29, 42, 0.35);
+        color: #ff8a92;
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 16px;
+      }
+      .hero h1 {
+        margin: 0 0 12px;
+        font-size: clamp(32px, 6vw, 48px);
+        line-height: 1.12;
+        letter-spacing: -0.8px;
+      }
+      .hero p {
+        margin: 0 0 24px;
+        max-width: 650px;
+        font-size: 16px;
+        color: var(--muted);
+      }
+      .hero-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 11px 18px;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 700;
+        border: 1px solid transparent;
+        transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease;
+      }
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+      .btn-primary {
+        background: var(--accent);
+        color: #ffffff;
+      }
+      .btn-secondary {
+        background: var(--surface);
+        border-color: var(--border);
+        color: var(--text);
+      }
+      .btn-secondary:hover {
+        border-color: #3a4663;
+      }
+      section {
+        margin-bottom: 44px;
+      }
+      .section-heading {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0 0 16px;
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: -0.2px;
+      }
+      .section-num {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 13px;
+        color: var(--accent);
+        padding: 3px 8px;
+        border-radius: 6px;
+        background: var(--accent-soft);
+      }
+      .yaml-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+        margin-bottom: 16px;
+      }
+      .yaml-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 14px;
+        background: var(--surface-2);
+        border-bottom: 1px solid var(--border);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .dots {
+        display: flex;
+        gap: 6px;
+      }
+      .dots span {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
+      .dot-r { background: #ef4444; }
+      .dot-y { background: #f59e0b; }
+      .dot-g { background: #22c55e; }
+      pre.yaml {
+        margin: 0;
+        padding: 18px 20px;
+        overflow-x: auto;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 13.5px;
+        line-height: 1.7;
+        color: #dbe3f4;
+      }
+      .k { color: var(--cyan); }
+      .v { color: var(--green); }
+      .d { color: var(--amber); }
+      .about-copy {
+        margin: 0;
+        color: var(--muted);
+        font-size: 15px;
+      }
+      .stack-groups {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 14px;
+      }
+      .stack-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 18px;
+      }
+      .stack-card h3 {
+        margin: 0 0 12px;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.7px;
+        color: var(--muted);
+      }
+      .pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .pill {
+        padding: 6px 11px;
+        border-radius: 8px;
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .building-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+      }
+      .building-table th,
+      .building-table td {
+        text-align: left;
+        padding: 14px 18px;
+        border-bottom: 1px solid var(--border);
+        font-size: 14.5px;
+      }
+      .building-table th {
+        background: var(--surface-2);
+        color: var(--muted);
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.7px;
+      }
+      .building-table tr:last-child td {
+        border-bottom: none;
+      }
+      .area-cell {
+        font-weight: 700;
+        white-space: nowrap;
+        width: 170px;
+      }
+      .product-banner {
+        margin-top: 16px;
+        background: linear-gradient(135deg, rgba(229, 29, 42, 0.12), rgba(24, 29, 42, 0.9));
+        border: 1px solid rgba(229, 29, 42, 0.35);
+        border-radius: 14px;
+        padding: 18px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .product-banner h3 {
+        margin: 0 0 4px;
+        font-size: 16px;
+      }
+      .product-banner p {
+        margin: 0;
+        font-size: 13.5px;
+        color: var(--muted);
+      }
+      .connect-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 28px 24px;
+        text-align: center;
+      }
+      .connect-card p {
+        margin: 0 0 18px;
+        color: var(--muted);
+        font-size: 15.5px;
+      }
+      .email-link {
+        display: inline-block;
+        font-size: 18px;
+        font-weight: 800;
+        color: #ff6b75;
+        margin-bottom: 18px;
+        word-break: break-all;
+      }
+      .email-link:hover {
+        text-decoration: underline;
+      }
+      .social-row {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .social-btn {
+        padding: 9px 16px;
+        border-radius: 10px;
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--text);
+        transition: border-color 0.15s ease;
+      }
+      .social-btn:hover {
+        border-color: var(--accent);
+      }
+      footer {
+        margin-top: 48px;
+        padding-top: 24px;
+        border-top: 1px solid var(--border);
+        text-align: center;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      footer p {
+        margin: 4px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <nav>
+        <a class="brand" href="#">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>Rushiru Karunarathna</span>
+        </a>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#stack">Tech Stack</a>
+          <a href="#building">Building</a>
+          <a href="#connect">Connect</a>
+        </div>
+      </nav>
+
+      <header class="hero">
+        <span class="eyebrow">Software Engineer · Sri Lanka 🇱🇰</span>
+        <h1>Rushiru Karunarathna</h1>
+        <p>
+          I enjoy transforming ideas into practical digital products — from cross-platform mobile
+          apps to scalable backend systems and AI-powered software solutions.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="mailto:rushiru.dev@gmail.com">Get in Touch</a>
+          <a class="btn btn-secondary" href="https://github.com/Rushiru-Dev" target="_blank" rel="noreferrer">
+            GitHub Profile
+          </a>
+          <a class="btn btn-secondary" href="./tlstec-lk/">TLS Tec App →</a>
+        </div>
+      </header>
+
+      <section id="about">
+        <h2 class="section-heading">
+          <span class="section-num">01</span>
+          <span>About Me</span>
+        </h2>
+        <div class="yaml-card">
+          <div class="yaml-bar">
+            <div class="dots" aria-hidden="true">
+              <span class="dot-r"></span>
+              <span class="dot-y"></span>
+              <span class="dot-g"></span>
+            </div>
+            <span>profile.yml</span>
+          </div>
+          <pre class="yaml"><span class="k">name</span>: <span class="v">Rushiru Karunarathna</span>
+<span class="k">location</span>: <span class="v">Sri Lanka</span>
+<span class="k">role</span>: <span class="v">Software Engineer</span>
+<span class="k">interests</span>:
+  <span class="d">-</span> <span class="v">Mobile Application Development</span>
+  <span class="d">-</span> <span class="v">Full-Stack Development</span>
+  <span class="d">-</span> <span class="v">Artificial Intelligence</span>
+  <span class="d">-</span> <span class="v">Software Engineering</span>
+<span class="k">currently_focusing</span>:
+  <span class="d">-</span> <span class="v">React Native CLI</span>
+  <span class="d">-</span> <span class="v">Backend Development</span>
+  <span class="d">-</span> <span class="v">NestJS</span>
+  <span class="d">-</span> <span class="v">AI-powered Applications</span></pre>
+        </div>
+        <p class="about-copy">
+          I enjoy transforming ideas into practical digital products. My interests include mobile
+          application development, scalable backend systems and intelligent software solutions.
+        </p>
+      </section>
+
+      <section id="stack">
+        <h2 class="section-heading">
+          <span class="section-num">02</span>
+          <span>Technology Stack</span>
+        </h2>
+        <div class="stack-groups">
+          <div class="stack-card">
+            <h3>Mobile</h3>
+            <div class="pills">
+              <span class="pill">React Native CLI</span>
+              <span class="pill">TypeScript</span>
+              <span class="pill">Android / Kotlin</span>
+              <span class="pill">SQLite</span>
+            </div>
+          </div>
+          <div class="stack-card">
+            <h3>Backend &amp; APIs</h3>
+            <div class="pills">
+              <span class="pill">NestJS</span>
+              <span class="pill">Node.js</span>
+              <span class="pill">REST APIs</span>
+              <span class="pill">PostgreSQL / MySQL</span>
+            </div>
+          </div>
+          <div class="stack-card">
+            <h3>Web &amp; AI</h3>
+            <div class="pills">
+              <span class="pill">React</span>
+              <span class="pill">JavaScript</span>
+              <span class="pill">Python</span>
+              <span class="pill">AI Integrations</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="building">
+        <h2 class="section-heading">
+          <span class="section-num">03</span>
+          <span>What I'm Building</span>
+        </h2>
+        <table class="building-table">
+          <thead>
+            <tr>
+              <th>Area</th>
+              <th>Focus</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="area-cell">📱 Mobile</td>
+              <td>Cross-platform applications</td>
+            </tr>
+            <tr>
+              <td class="area-cell">⚙️ Backend</td>
+              <td>REST APIs &amp; database systems</td>
+            </tr>
+            <tr>
+              <td class="area-cell">🤖 AI</td>
+              <td>Intelligent software solutions</td>
+            </tr>
+            <tr>
+              <td class="area-cell">🚀 Products</td>
+              <td>Real-world digital products</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="product-banner">
+          <div>
+            <h3>Featured Product — TLS Tec</h3>
+            <p>Offline-first CCTV &amp; Electrical Wiring invoice, quotation, barcode &amp; Google Drive backup app.</p>
+          </div>
+          <a class="btn btn-primary" href="./tlstec-lk/">View App Page</a>
+        </div>
+      </section>
+
+      <section id="connect">
+        <h2 class="section-heading">
+          <span class="section-num">04</span>
+          <span>Let's Connect</span>
+        </h2>
+        <div class="connect-card">
+          <p>Have an idea? Let's build something meaningful.</p>
+          <a class="email-link" href="mailto:rushiru.dev@gmail.com">rushiru.dev@gmail.com</a>
+          <div class="social-row">
+            <a class="social-btn" href="https://github.com/Rushiru-Dev" target="_blank" rel="noreferrer">GitHub</a>
+            <a class="social-btn" href="https://www.linkedin.com/in/rushirudurangak/" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a class="social-btn" href="https://www.facebook.com/rushirukarunarathna/" target="_blank" rel="noreferrer">Facebook</a>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <p><strong>Designed &amp; Developed by Rushiru Karunarathna</strong></p>
+        <p>Building the future, one line of code at a time. · Sri Lanka 🇱🇰</p>
+      </footer>
+    </div>
+  </body>
+</html>
